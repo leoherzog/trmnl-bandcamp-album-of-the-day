@@ -61,7 +61,31 @@ function parseFirstArticle(html) {
   // the display with Intl on-device rather than baking in English month names.
   const date = dateMatch ? toISODate(dateMatch[1].trim()) : null;
 
-  return { title, artist, date, image_url, url: articleUrl };
+  return {
+    title,
+    artist,
+    date,
+    image_url,
+    url: articleUrl,
+    vestaboard_title: toBoardText(title),
+    vestaboard_artist: toBoardText(artist),
+  };
+}
+
+// Letters NFKD cannot strip to A-Z, and brackets that would read as {63}-{69} color codes.
+const BOARD_CHARACTERS = {
+  "‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-",
+  "æ": "ae", "ø": "o", "œ": "oe", "ł": "l", "đ": "d", "þ": "th",
+  "[": "(", "]": ")", "{": "(", "}": ")",
+};
+
+function toBoardText(text) {
+  // Vestaboard flaps cover A-Z, 0-9 and a few symbols; other characters show as blank flaps.
+  return text
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/./gu, (ch) => BOARD_CHARACTERS[ch.toLowerCase()] ?? ch)
+    .toUpperCase();
 }
 
 function toISODate(displayDate) {

@@ -1,0 +1,27 @@
+{
+  "name": "Album of the Day",
+  "width": 22,
+  "height": 6,
+  "background": "#000000",
+  "layers": [
+    {
+      "id": "album",
+      "type": "text",
+      "name": "Album",
+      "visible": true,
+      "locked": false,
+      "text": "{%- capture nl %}\n{% endcapture -%}\n{%- if vestaboard_title == blank or vestaboard_artist == blank -%}\n{{ nl }}{{ nl }}NO ALBUM OF THE DAY\n{%- else -%}\n{%- comment -%} Estimated wrapped rows, to center the block vertically {%- endcomment -%}\n{%- assign title_rows = vestaboard_title.size | plus: 21 | divided_by: 22 | floor -%}\n{%- assign artist_rows = vestaboard_artist.size | plus: 21 | divided_by: 22 | floor -%}\n{%- assign rows = title_rows | plus: artist_rows -%}\n{%- if rows <= 2 %}{{ nl }}{% endif -%}\n{67} ALBUM OF THE DAY {67}{{ nl }}\n{%- if rows <= 4 %}{{ nl }}{% endif -%}\n{{ vestaboard_title }}{{ nl }}{{ vestaboard_artist }}\n{%- endif -%}",
+      "x": 11,
+      "y": 0,
+      "letter_spacing": 0,
+      "align": "center",
+      "color": "#FFFFFF",
+      "font": "vestaboard",
+      "wrap_mode": "box",
+      "box_width": 22,
+      "box_height": 6,
+      "opacity": 1,
+      "condition": ""
+    }
+  ]
+}
